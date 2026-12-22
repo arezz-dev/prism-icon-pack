@@ -1,0 +1,21 @@
+name: Unzip Icons
+on:
+  push:
+    paths:
+      - '**.zip'
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o "*.zip"
+          rm -f *.zip
+          find . -type f ! -path './.git/*' ! -path './.github/*' | sort > icons.txt
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add .
+          git commit -m "Extract 1500 icons and generate manifest"
+          git push
